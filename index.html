@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> مؤسسة التميز التنموية</title>
+    <link rel="icon" type="image/png" href="media/logeee.jpg">
+        <link rel="stylesheet" href="style.css">
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+  crossorigin="anonymous"
+/>
+
+  </head>
+
+  <body>
+     <nav class="navbar  navbar-light navbar-expand-lg  shadow-sm " style="background-color: #f9defdc6;">
+    <div class="container">
+    <a class="navbar-brand d-flex align-items-center" >
+      <img src="media/logo.jpg" alt="tamayoz-logo-icon" class="logo-img" style="width:65px; height:65px; border-radius:50%;">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item  mx-4">
+          <a class="nav-link" href="#goals">أهدافنا</a>
+        </li>
+
+        <li class="nav-item  mx-4">
+          <a class="nav-link" href="#project">مشاريعنا</a>
+        </li>
+
+        <li class="nav-item  mx-4">
+          <a class="nav-link" href="#impact">حقائق وأرقام</a>
+        </li>
+
+        <li class="nav-item mx-4">
+          <a class="nav-link" data-bs-toggle="modal" data-bs-target="#volunteerModal"> تطوع معنا </a>
+       </li>
+    <li class="nav-item dropdown mx-4">
+    <a class="nav-link dropdown-toggle" href="#" id="donateMenu" role="button" data-bs-toggle="dropdown">
+    مسارات التبرع
+    </a>
+
+   <ul class="dropdown-menu text-end" aria-labelledby="donateMenu">
+    <li><a class="dropdown-item donate-path" data-path="كفالة يتيم" data-bs-toggle="modal" data-bs-target="#donateModal">كفالة يتيم</a></li>
+    <li><a class="dropdown-item donate-path" data-path="إطعام يتيم" data-bs-toggle="modal" data-bs-target="#donateModal">إطعام يتيم</a></li>
+    <li><a class="dropdown-item donate-path" data-path="سلة غذائية" data-bs-toggle="modal" data-bs-target="#donateModal">سلة غذائية</a></li>
+    <li><a class="dropdown-item donate-path" data-path="إخراج زكاة" data-bs-toggle="modal" data-bs-target="#donateModal">إخراج زكاة</a></li>
+    <li><a class="dropdown-item donate-path" data-path="كفارة يمين" data-bs-toggle="modal" data-bs-target="#donateModal">كفارة يمين</a></li>
+    <li><a class="dropdown-item donate-path" data-path="تحقيق حلم" data-bs-toggle="modal" data-bs-target="#donateModal">تحقيق حلم</a></li>
+    <li><a class="dropdown-item donate-path" data-path="هدية باقية" data-bs-toggle="modal" data-bs-target="#donateModal">هدية باقية</a></li>
+
+  </ul>
+  </li>
+
+        <li class="nav-item  mx-4">
+          <a class="nav-link" href="#story">قصصٌ و حكاياتٌ  </a>
+        </li>
+      </ul>
+    </div>
+   </div>
+  </nav>
+
+ <div class="modal fade slide-right" id="donateModal" tabindex="-1">
+      <div class="modal-dialog donate-modal-position">
+        <div class="modal-content p-3">
+                <div class="modal-body">
+            <label class="mb-1">رقم الموبايل</label>
+            <input  class="form-control mb-3"   type="tel" maxlength="10" minlength="10"  />
+            
+            <label class="mb-1">مسار التبرع</label>
+            <input type="text" id="donationPath" class="form-control mb-3" readonly placeholder="اخترت: ...">
+
+            <label class="mb-1">قيمة التبرع</label>
+            <input type="number" class="form-control mb-3"  />
+
+            <label class="mb-1">اختر طريقة الدفع  </label>
+            <select class="form-control mb-3" >
+              <option>شام كاش</option>
+              <option>نقدي</option>
+            </select>
+          </div>
+
+          <div class="modal-footer d-flex justify-content-center">
+            <button  type="button"  class="send-btn"  id="sendDonation" data-bs-dismiss="modal">
+              <img src="media/donation_yelw.png" alt="send" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+ <div id="donateToast" 
+     class="toast text-bg-success border-0 top-toast position-fixed start-50 translate-middle-x mt-3"
+     role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-body text-center">  لماذا مرة ؟ اجعلها مستمرة ❤ 
+    </div>
+ </div>
+
+      <button  class="donate-banner-btn"   data-bs-toggle="modal" data-bs-target="#donateModal">
+       <span class="icon-circle">
+        <img src="media/plus.png" class="icon-img plus-icon" />
+        <img src="media/cancel.png" class="icon-img close-icon" alt="close" />
+       </span>
+       <span class="text">التبرع السريع</span>
+    </button>
+  
+<section class="container my-5 py-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+    <div class="text-content text-animition" style="max-width: 45%;">
+      <h1>الرعاية بمفهوم <br>
+        <span>متميز</span></h1>
+      <p>
+        مؤسسة التميز التنموية .. نموذج إنساني تنموي رائد .. تقدم الدعم لجميع
+        فئات المجتمع وخاصة للأيتام والأرامل .. وذلك من خلال برامج تنموية شاملة
+        تهدف إلى بناء إنسان منتج ومؤثر في مجتمعه ...
+      </p>
+    </div>
+    <div>
+      <img src="media/hands.png" class="img-fluid image-enter "  style="max-width: 700px; width: 90%">
+    </div>
+  </div>
+</section>
+
+     <div class="container my-5" id="goals">
+  <div class="row align-items-center">
+
+    <div class="col-md-6">
+      <img src="media/goals.png" class="goals-img " style="max-width: 546px; width: 90%"/>
+      <h1 class="text-center"  style="color: #4b066e; font-weight: 600; font-size: 32px;">اهدافنا</h1>
+
+      <div class="text-carousel text-muted">
+        <span class="text-item">الرعاية الاجتماعية و الإشراف التربوي إضافة إلى التدريب المهني والتأهيل العلمي</span>
+        <span class="text-item">تقديم الرعاية و الخدمات المتنوعة للمستفيدين بشكل موثق</span>
+        <span class="text-item">توفير الرعاية الصحية المتكاملة (إحالات طبية , عمليات جراحية)</span>
+        <span class="text-item">تقديم الكفالة المادية للأيتام المسجلين للمساهمة في تحسين المستوى المعيشي</span>
+      </div>
+    </div>
+    
+
+    <div class="col-md-6">
+      <section class="mission-timeline">
+        
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <img src="media/message.png" class="icon-small" />
+            <div>
+              <h3>رسالتنا</h3>
+              <p>نموذج إنساني رائد</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <img src="media/vision.png" class="icon-small" />
+            <div>
+              <h3>رؤيتنا</h3>
+              <p>تحقيق نموذج متكامل للأعمال الخيرية التنموية الحديثة...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <img src="media/priciple.png" class="icon-small" />
+            <div>
+              <h3>قيمنا</h3>
+              <p>الكرامة الإنسانية , الخدمة , الأمانة , الاحترام , الخصوصية</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+  </div>
+</div>
+      
+<div class="container my-5">
+      <h2 class="text-center mb-5" id="project" style="color: #4b066e; font-weight: 600; ">مشاريعنا</h2>
+
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="media/ريان.jpg" class="card-img-top" alt="مبادرة ريَّان">
+        <div class="card-body">
+          <h5 class="card-title">مبادرة ريَّان</h5>
+      <p class="card-text text-muted"> في ريان تبدأ الحكاية بأيدِ تًحضِّر وتكتمل بأيدِ توصل الخير في ميقاته لتعمَّ البركة في قلب كل صائم . </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="media/tantana.jpg" class="card-img-top" alt="بازار تنتنة">
+        <div class="card-body">
+          <h5 class="card-title">بازار تنتنة</h5>
+      <p class="card-text text-muted">معرض خيري يضم اجود و ارقى المنتجات <br> مكاسبه ليست ربحاَ ! بل يعود ريعه كاملاَ لخدمة الايتام .</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="media/منارات.jpg" class="card-img-top" alt="منارات مشرقة">
+        <div class="card-body">
+          <h5 class="card-title">منارات مشرقة</h5>
+      <p class="card-text text-muted"> أثرٌ يُكتب على ملامح الأركان ، و ينشر المصليات في كل مكان بتحويل مساحة عادية إلى مصلى ينبض بالسكينة والخشوع .</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="my-5"></div>
+
+
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="media/نادي الالوان.jpg" class="card-img-top" alt="نادي الألوان">
+        <div class="card-body">
+          <h5 class="card-title">نادي الألوان</h5>
+      <p class="card-text text-muted">  برنامج تربوي ملهم ، وتحديات تنمويةتشعل فتيل الابداع والتميز لنصنع من   المتعة علماً ومن اللعب مهارة ومن الالوان حكاية نجاح لاطفالكم .</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="media/unilink.jpg" class="card-img-top" alt="معرض التخصصات الجامعية">
+        <div class="card-body">
+          <h5 class="card-title">معرض التخصصات الجامعية</h5>
+ <p class="card-text text-muted"> 
+             أكثر من 50 تخصص جامعي على شكل حكايات يرويها طلابها بكل
+            تفاصيلها وتحدياتها .. خطوة أولى نحو رؤية واضحة استعداداً لعبور بوابة
+            الغد .</p>
+                  </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 ">
+        <img src="media/زادي.jpg" class="card-img-top" alt="ملتقى زادي">
+        <div class="card-body">
+          <h5 class="card-title">ملتقى زادي</h5>
+ <p class="card-text text-muted">  مشروع فكري ثقافي رائد ، غايته الارتقاء بالفكر و إثراء الوعي والمعرفة بكتاب جديد كل اسبوع من مختلف المجالات
+         <br>  لنتزود قراءة.. ثم فكراَ.. فـحضارة .
+      </p>        </div>
+      </div>
+    </div>
+  </div>
+
+</div>      
+   
+ <section class="stats-section py-5">
+    <h2 class="text-center mb-5" id="impact" style="color: #4b066e; font-weight: 600;">حقائق وأرقام عن التميّز </h2>
+
+  <div class="container  ">
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon-left">
+            <img src="media/stats.png" alt="إحصائية">
+          </div>
+          <h4> عدد الأطفال المحتاجين للكفالة أكثر من </h4>
+          <p class="stat-number"> 5,000 </p>
+        </div>
+      </div> 
+      
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon-left">
+            <img src="media/stats.png" alt="إحصائية">
+          </div>
+          <h4> عدد المستفيدين أكثر من   </h4>
+          <p class="stat-number"> 13,000 </p>
+        </div>
+      </div>
+
+
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon-left">
+            <img src="media/stats.png" alt="إحصائية">
+          </div>
+          <h4> عدد الأطفال المكفولين أكثر من </h4>
+          <p class="stat-number">29,000 </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="myCarousel" class="carousel slide py-5" data-bs-ride="carousel">
+  <!-- d-none d-md-block لاخفائه عالموبايل -->
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="media/حديث1.png" class="d-block w-100" >
+    </div>
+
+    <div class="carousel-item">
+      <img src="media/2 حديث.png" class="d-block w-100">
+    </div>
+
+    <div class="carousel-item">
+      <img src="media/حديث3.png" class="d-block w-100" >
+    </div>
+
+  </div>
+</div>
+<section> 
+         <h2 class="text-center " id="impact" style="color: #4b066e; font-weight: 600;"> مسارات التبرع </h2>
+<div class="donation-cards-container container justify-content-between py-5 ">
+
+  <div class="donation-card donate-path" data-path="كفالة يتيم" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/girl.jpg" alt="كفالة يتيم">
+    <p>كفالة يتيم</p>
+  </div>
+
+  <div class="donation-card donate-path" data-path="إطعام يتيم" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/food.jpg" alt="إطعام يتيم">
+    <p>إطعام يتيم</p>
+  </div>
+
+  <div class="donation-card donate-path" data-path="سلة غذائية" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/basket (2).jpg" alt="سلة غذائية">
+    <p>سلة غذائية</p>
+  </div>
+
+  <div class="donation-card donate-path" data-path="إخراج زكاة" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/zakah.jpg" alt="إخراج زكاة">
+    <p>إخراج زكاة</p>
+  </div>
+
+  <div class="donation-card donate-path" data-path="كفارة يمين" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/kafara.jpg" alt="كفارة يمين">
+    <p>كفارة يمين</p>
+  </div>
+
+  <div class="donation-card donate-path" data-path="تحقيق حلم" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/dream.jpg" alt="تحقيق حلم">
+    <p>تحقيق حلم</p>
+  </div>
+
+  <div class="donation-card donate-path" data-path="هدية باقية" data-bs-toggle="modal" data-bs-target="#donateModal">
+    <img src="media/gift.jpg" alt="هدية باقية">
+    <p>هدية باقية</p>
+  </div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="container  bg-carostor my-5 " id="story">
+  <div class="d-flex justify-content-center align-items-center gap-5 flex-wrap">
+   <div class="text-center text-md-end " >
+      <h3 class="fw-bold mb-3 mt-3" style="color: burlywood ">قصصٌ و حكاياتٌ</h3>
+      <p class="fs-5 ">
+        نقلناها إليكم طـــوالَ الـشـهـرِ الـفـضـيـل<br>
+        دارت أحـداثُـهـا بـيـنَ جـدرانِ مؤسسة التميز التنموية ..<br>
+        نشكركم لكونكم برفقتنا 💜
+      </p>
+    </div>
+    <div class="story-carousel-wrapper mb-3">
+      <div id="carouselExampleAutoplaying" 
+           class="carousel slide" 
+           data-bs-ride="carousel">
+
+        <div class="carousel-inner text-center">
+          <div class="carousel-item active">
+            <img src="media/story10.jpg" class="d-block w-100">
+          </div>
+          <div class="carousel-item">
+            <img src="media/story1.jpg" class="d-block w-100">
+          </div>
+          <div class="carousel-item">
+            <img src="media/story2.jpg" class="d-block w-100">
+          </div>
+            <div class="carousel-item">
+             <img src="media/story3.jpg" class="d-block w-100" >
+          </div>
+          <div class="carousel-item">
+            <img src="media/story4.jpg" class="d-block w-100" >
+          </div>
+          <div class="carousel-item">
+            <img src="media/story5.jpg" class="d-block w-100" >
+          </div>
+          <div class="carousel-item">
+            <img src="media/story6.jpg" class="d-block w-100" >
+         </div>
+         <div class="carousel-item">
+           <img src="media/story7.jpg" class="d-block w-100" >
+          </div>
+         <div class="carousel-item">
+            <img src="media/story8.jpg" class="d-block w-100" >
+         </div>
+         <div class="carousel-item">
+          <img src="media/story9.jpg" class="d-block w-100" >
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+        </div>
+      </div>
+    </div> 
+
+  </div>
+
+</div>
+
+  <footer class="bg-footer py-5 text-end">
+    <div class="container-fluid  text-md-start mt-5 text-end">
+      <div class="row mt-3 ">
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4 text-center">
+          <h6 class="text-uppercase fw-bold mb-4">
+            <img src="media/lfooter.png" width="280px" >
+          </h6>
+          <p>  info@t-tamayoz.com </p>
+          <p>it_huda@t-tamayoz.com </p>
+        </div>
+       <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4 ">
+          <h6 class="text-uppercase fw-bold mb-4">تواصل معنا</h6>
+          <p> رباعي:9904 </p>
+          <p>  الجوال: 61 - 963948833360+ </p>
+          <p>الهاتف: 61 - 963118833360+</p>
+        </div>
+        <div class="col-md-2 col-lg-4 col-xl-3 mx-auto mb-4 ">
+          <h6 class="text-uppercase fw-bold mb-4">   حساباتنا البنكية </h6>
+          <p class="text-reset">بنك البركة : 7000838 </p>
+          <p class="text-reset"> بنك الشام الإسلامي : 7000136 </p>
+          <p class="text-reset"> بنك سورية الدولي الإسلامي : 202222 </p>
+          <p class="text-reset">البنك الوطني الإسلامي : 70000 </p>
+        </div>
+      
+        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+          <h6 class="text-uppercase fw-bold mb-4">  العنوان  </h6>
+          <p>
+           دمشق - ميدان كورنيش   
+           مقابل صيدلية الكواكبي
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="text-center p-4 bg-footer border-bottom">
+    AL Tamayoz - 2026
+  </div>
+    <!-- modal form  -->
+    <div class="modal fade modal-dialog-scrollable" id="volunteerModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3">
+
+      <div class="modal-header">
+        <h5 class="modal-title">طلب تطوع</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+         <div class="container mt-5">
+    <form class="p-4 bg-purple shadow rounded">
+        <div class="row g-3">
+        <div class="inf-personal col-md-6">
+       <h4 class="mb-3">المعلومات الشخصية</h4>
+
+    <div class="mb-3">
+      <label class="form-label">الاسم الثلاثي</label>
+      <input type="text" class="form-control" name="full_name" required>
+     </div>
+    
+   <label class="form-label d-block">الجنس</label>
+     <div class="form-check mb-2">
+       <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+       <label class="form-check-label" for="female">أنثى</label>
+     </div>
+
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="gender" id="male" value="male">
+        <label class="form-check-label" for="male">ذكر</label>
+    </div>
+
+   <div class="mb-3">
+   <label class="form-label">الجنسية</label>
+   <select class="form-select form-select-sm" name="nationality">
+     <option  selected value="syria">سوريا</option>
+     <option value="palastine">فلسطينية</option>
+     <option value="others">غيرها</option>
+   </select>
+   </div>
+
+    <div class="mb-3">
+      <label class="form-label">تاريخ الميلاد</label>
+      <input type="date" id="date" class="form-control" name="birthdate">
+    </div>
+
+   <div class="mb-4">
+    <label class="form-label">المرحلة الدراسية</label>
+    <select class="form-select form-select-sm" name="education_level">
+      <option value="secondry">ثانوي</option>
+      <option value="university">جامعي</option>
+      <option value="others">غير مكمل تعليم</option>
+    </select>
+   </div>
+
+  <h4 class="mb-3">معلومات التواصل</h4>
+ <div class="mb-3">
+    <label class="form-label">رقم الواتساب</label>
+    <input type="tel" class="form-control" name="whatsapp" minlength="10" maxlength="10" required>
+  </div>
+
+ <div class="mb-3">
+    <label class="form-label">العنوان</label>
+    <input type="text" class="form-control"  name="address" required>
+ </div>
+
+ <div class="mb-4">
+   <label class="form-label">رابط حساب الفيسبوك</label>
+   <input type="url" class="form-control" name="facebook">
+ </div>
+  </div> 
+
+   <div class="col-md-6">
+    <h4 class="mb-3"> معلومات التطوع </h4>
+  
+  <div class="mb-3">
+  <label class="form-label">مجالات التطوع:</label>
+    <span class="form-text"> :اختر مجال أو أكثر</span>
+  <select class="form-select" name="volunteer_fields[]" multiple required>
+      <option value="education">خدمات تعليمية</option>
+      <option value="office">خدمات مكتبية</option>
+      <option value="medical">خدمات طبية</option>
+      <option value="events">إقامة أنشطة وفعاليات</option>
+      <option value="workshops">إعطاء محاضرات وورشات عمل</option>
+   </select>
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label">  أيام التطوع </label>
+      <span class="form-text"> :اختر يوم أو عدة أيام</span>
+    <select class="form-select" name="volunteer_days[]" multiple required>
+      <option value="sun">الأحد</option>
+      <option value="mon">الاثنين </option>
+      <option value="tue"> الثلاثاء </option>
+      <option value="wed"> الاربعاء </option>
+      <option value="thu">  الخميس  </option>
+    </select>
+  </div>
+  <div class="mb-4">
+    <label class="form-label">ساعات التطوع يومياً</label>
+    <input type="number" class="form-control" name="hours_day" min="1" max="24">
+  </div>
+
+  <div class="mb-4">
+        <h4 class="mb-3">المهارات</h4>
+        <label class="form-label"> المهارة </label>
+        <select class="form-select" name="skill"  required>
+          <option value="elctronic">الكترونية</option>
+          <option value="education">تعليمية </option>
+          <option value="trainang"> تدريبية </option>
+          <option value="kids"> التعامل مع الاطفال </option>
+          <option value="other">  غيرها  </option>
+       </select>
+  </div>
+  
+ <div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label" > وصف المهارة </label>
+  <textarea class="form-control " id="skill-disc" name="skill_description" rows="3"></textarea>
+</div>
+   </div>
+   <div class=" text-center">
+     <button type="submit" class="btn btn-purple" >إرسال </button>
+  </div>
+  </form>
+  </div>
+  </div>
+  </div>
+  </div>
+    </div>
+    
+    <script>
+  const items = document.querySelectorAll('.timeline-content');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, {
+  threshold: 0.3
+});
+
+items.forEach(item => observer.observe(item));
+
+   document
+        .getElementById("sendDonation")
+        .addEventListener("click", function () {
+          // ننتظر شوي لحتى المودال يتسكر
+          setTimeout(function () {
+            var toastEl = document.getElementById("donateToast");
+            var toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+            toast.show();
+          }, 300); // 300ms = وقت إغلاق المودال
+        });
+        document.querySelectorAll(".donate-path").forEach(item => {
+    item.addEventListener("click", function () {
+      let path = this.getAttribute("data-path");
+      document.getElementById("donationPath").value = path;
+    });
+  });
+
+
+</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+  crossorigin="anonymous"
+></script>
+
+  </body>
+</html>
